@@ -1,921 +1,372 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Tadriels Events - Premium event rentals and planning for weddings, parties, and celebrations." />
-  <meta property="og:title" content="Tadriels Events | Premium Event Rentals & Planning" />
-  <meta property="og:description" content="Premium event rentals and planning for weddings, parties, and celebrations." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://images.pexels.com/photos/11474201/pexels-photo-11474201.jpeg" />
-  <title>Tadriels Events | Premium Event Rentals & Planning</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadriels Events | Premium Event Rentals &amp; Planning</title>
+<meta name="description" content="Tadriels Event Planning and Rentals — premium party rentals, décor, bounce houses, flower walls and event planning. Book your event online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b08d57;--gold2:#d4af6a;--char:#22201d;--ivory:#faf6ef;--cream:#f3ead9;--mut:#6f675c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;color:var(--char);background:var(--ivory);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:600}
+.btn{display:inline-block;padding:.85rem 1.9rem;border-radius:999px;background:var(--gold);color:#fff;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;border:2px solid var(--gold);cursor:pointer;transition:.25s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}.btn.ghost:hover{background:#fff;color:var(--char)}
+.btn.dark{background:var(--char);border-color:var(--char)}.btn.dark:hover{background:transparent;color:var(--char)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}.center{text-align:center}
+.page{display:none}.page.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e7dcc6}
+.topbar{background:var(--char);color:#e9dfc9;font-size:.8rem;text-align:center;padding:.4rem 1rem;letter-spacing:.05em}
+.topbar a{color:var(--gold2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.25rem;max-width:1240px;margin:0 auto}
+.logo{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--gold);line-height:1}
+.logo small{display:block;font-family:Jost,sans-serif;font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+.menu{display:flex;gap:1.4rem;align-items:center;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.menu a:hover,.menu a.on{color:var(--gold)}
+.cartbtn{position:relative;background:none;border:none;font-size:1.25rem;cursor:pointer}
+.cartcount{position:absolute;top:-7px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;width:19px;height:19px;font-size:.68rem;display:flex;align-items:center;justify-content:center}
+.burger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer}
+/* hero */
+.hero{min-height:88vh;display:flex;align-items:center;color:#fff;text-align:center;background:linear-gradient(rgba(20,17,12,.55),rgba(20,17,12,.55)),url('https://images.pexels.com/photos/11474201/pexels-photo-11474201.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);margin:.6rem 0}
+.hero h1 .script{color:var(--gold2);font-size:1.25em}
+.hero p{max-width:640px;margin:0 auto 2rem;font-size:1.15rem;font-weight:300}
+.hero .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:3rem;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.stats b{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold2);letter-spacing:0}
+/* grids/cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem;margin-top:2.4rem}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(60,45,20,.09);display:flex;flex-direction:column}
+.card img{height:210px;width:100%;object-fit:cover}
+.card .body{padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{font-size:1.25rem}.price{color:var(--gold);font-weight:600;font-size:1.1rem}
+.card .btn{margin-top:auto;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-top:2.4rem}
+.step{background:#fff;border-radius:16px;padding:2rem 1.5rem;text-align:center;box-shadow:0 10px 30px rgba(60,45,20,.08)}
+.step .num{width:54px;height:54px;margin:0 auto 1rem;border-radius:50%;background:var(--cream);color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split img{border-radius:18px;height:440px;width:100%;object-fit:cover}
+.dark{background:var(--char);color:#f1e9d8}.dark h2{color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2.4rem}
+.gallery img{height:260px;width:100%;object-fit:cover;border-radius:14px}
+.cta{background:linear-gradient(rgba(20,17,12,.62),rgba(20,17,12,.62)),url('https://images.pexels.com/photos/265940/pexels-photo-265940.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;color:#fff;text-align:center}
+.cta h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
+.pagehero{padding:4rem 0 2.5rem;text-align:center;background:var(--cream)}
+.pagehero h1{font-size:clamp(2.2rem,5vw,3.4rem)}.pagehero h1 .script{color:var(--gold)}
+/* forms */
+form{max-width:640px;margin:2rem auto;background:#fff;padding:2rem;border-radius:16px;box-shadow:0 10px 30px rgba(60,45,20,.09);display:grid;gap:1rem}
+label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+input,select,textarea{width:100%;padding:.8rem;border:1px solid #ddd2bd;border-radius:10px;font:inherit;background:#fffdf8}
+textarea{min-height:110px}
+/* cart drawer */
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100%;background:#fff;z-index:90;box-shadow:-10px 0 40px rgba(0,0,0,.2);transition:right .3s;display:flex;flex-direction:column}
+.drawer.open{right:0}.drawer header{position:static;padding:1.2rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.drawer .items{flex:1;overflow:auto;padding:1.2rem;display:grid;gap:1rem;align-content:start}
+.citem{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px solid #f0e8d8;padding-bottom:.8rem}
+.qty{display:flex;gap:.5rem;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:#fff;cursor:pointer}
+.drawer .foot{padding:1.2rem;border-top:1px solid #eee;display:grid;gap:.8rem}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}.scrim.open{display:block}
+footer{background:var(--char);color:#cfc4ae;padding:3.5rem 0 2rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+footer h3{color:#fff;margin-bottom:.8rem}footer a:hover{color:var(--gold2)}
+.donategrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem;margin-top:2.4rem}
+.donategrid .card .body{text-align:center;align-items:center}
+.big{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.burger{display:block}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:1.2rem;border-bottom:1px solid #e7dcc6}
+.menu.open{display:flex}}
+</style></head><body>
+<div class="topbar">Premium event rentals &amp; planning &nbsp;•&nbsp; <a href="tel:+13653840161">(365) 384-0161</a> &nbsp;•&nbsp; <a href="mailto:tadriels24@gmail.com">tadriels24@gmail.com</a></div>
+<header><div class="nav">
+<a class="logo" href="#home">Tadriels<small>Event Planning &amp; Rentals</small></a>
+<nav class="menu" id="menu">
+<a href="#home">Home</a><a href="#about">About</a><a href="#rentals">Rentals</a><a href="#gallery">Gallery</a><a href="#inquiry">Inquiry</a><a href="#donate">Donate</a><a href="#contact">Contact</a>
+<a class="btn" href="#inquiry" style="padding:.55rem 1.3rem">Book Now</a>
+</nav>
+<div style="display:flex;gap:1rem;align-items:center">
+<button class="cartbtn" id="cartOpen" aria-label="Open cart">🛒<span class="cartcount" id="cartCount">0</span></button>
+<button class="burger" id="burger" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<!-- HOME -->
+<div class="page" id="page-home">
+<section class="hero" style="padding:0"><div class="wrap">
+<p class="eyebrow" style="color:var(--gold2)">Premium Rentals • Décor • Planning</p>
+<h1>Celebrate <span class="script">in Style</span></h1>
+<p>From bounce houses and balloon décor to flower walls, wedding arches and a 360 photo booth — Tadriels brings the pieces, the polish and the planning so your day feels effortless.</p>
+<div class="row"><a class="btn" href="#inquiry">Book Your Event</a><a class="btn ghost" href="#donate">Support Us</a></div>
+<div class="stats"><div><b>6</b>Rental collections</div><div><b>17+</b>Rental pieces</div><div><b>1</b>Easy inquiry</div></div>
+</div></section>
 
-  <link rel="icon" href="./favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="manifest" href="./site.webmanifest">
+<section><div class="wrap center">
+<p class="eyebrow">Easy Online Booking</p><h2>Book in <em>four</em> simple steps</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Choose your rentals</h3><p>Browse the collections and pick the pieces that fit your celebration.</p></div>
+<div class="step"><div class="num">2</div><h3>Add to cart</h3><p>Add items to your cart, or send a quick inquiry for custom décor.</p></div>
+<div class="step"><div class="num">3</div><h3>Confirm details</h3><p>We confirm your date, delivery and setup details with you directly.</p></div>
+<div class="step"><div class="num">4</div><h3>Celebrate</h3><p>Show up and enjoy — we handle the pretty parts.</p></div>
+</div></div></section>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<section style="background:var(--cream)"><div class="wrap center">
+<p class="eyebrow">Popular Packages</p><h2>Guest <span class="script" style="color:var(--gold)">favourites</span></h2>
+<div class="grid" style="text-align:left">
+<div class="card"><img src="https://images.pexels.com/photos/2306277/pexels-photo-2306277.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bounce house party"><div class="body"><h3>Bounce Houses</h3><p>Classic Rainbow, Princess and Sports bounce houses for unforgettable kids' parties.</p><p class="price">From $150</p><a class="btn" href="#bounce">View Collection</a></div></div>
+<div class="card"><img src="mrose.png" alt="Flower wall"><div class="body"><h3>Flower Walls</h3><p>Lush floral backdrops that turn any corner into a photo moment.</p><p class="price">Ask for pricing</p><a class="btn" href="#flower">View Collection</a></div></div>
+<div class="card"><img src="https://images.pexels.com/photos/2788492/pexels-photo-2788492.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Balloon décor"><div class="body"><h3>Balloon Décor</h3><p>Garland arches, organic balloon installs and helium bouquets in your colours.</p><p class="price">From $100</p><a class="btn" href="#balloon">View Collection</a></div></div>
+<div class="card"><img src="360-booth.jpg" alt="360 photo booth"><div class="body"><h3>360 Photo Booth</h3><p>The showpiece your guests will line up for — plus cold sparklers and dry-ice fog.</p><p class="price">$500</p><a class="btn" href="#misc">View Collection</a></div></div>
+<div class="card"><img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Wedding décor"><div class="body"><h3>Wedding Décor</h3><p>Arches, chiavari chairs and linens for a ceremony that photographs beautifully.</p><p class="price">From $8</p><a class="btn" href="#wedding">View Collection</a></div></div>
+<div class="card"><img src="https://images.pexels.com/photos/2062883/pexels-photo-2062883.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Kids party"><div class="body"><h3>Kids Party</h3><p>Kids tables and chairs, character cutouts and party banners, ready to go.</p><p class="price">From $40</p><a class="btn" href="#kids">View Collection</a></div></div>
+</div></div></section>
 
-  <style>
-    :root{
-      --gold:#D4AF37;
-      --blush-pink:#F8C8DC;
-      --soft-lavender:#C7B7FF;
-      --white:#FFFFFF;
-      --charcoal-gray:#2C2C2C;
-      --light-gray:#F5F5F5;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:'Poppins',sans-serif;
-      color:var(--charcoal-gray);
-      background:var(--white);
-      overflow-x:hidden;
-      line-height:1.6;
-    }
-    img{max-width:100%;display:block}
-    a{text-decoration:none}
-    .font-logo{font-family:'Great Vibes',cursive}
-    .font-serif{font-family:'Lora',serif}
-    .font-elegant{font-family:'Cormorant Garamond',serif}
-    .text-gold{color:var(--gold)}
-    .bg-gold{background:var(--gold)}
-    .bg-light-gray{background:var(--light-gray)}
-    .text-charcoal-gray{color:var(--charcoal-gray)}
-    .btn-primary,.btn-secondary{
-      display:inline-flex;align-items:center;justify-content:center;
-      border-radius:9999px;padding:1rem 1.6rem;font-weight:700;
-      transition:.25s ease;border:2px solid transparent
-    }
-    .btn-primary{background:var(--gold);color:var(--charcoal-gray);border-color:var(--gold)}
-    .btn-primary:hover{background:transparent;color:var(--gold)}
-    .btn-secondary{background:transparent;color:var(--charcoal-gray);border-color:var(--charcoal-gray)}
-    .btn-secondary:hover{background:var(--charcoal-gray);color:#fff}
-    .focus-ring:focus{outline:none;box-shadow:0 0 0 3px rgba(212,175,55,.22);border-color:var(--gold)}
-    .nav-link{position:relative;font-weight:600}
-    .nav-link::after{
-      content:'';
-      position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);
-      transition:.25s ease
-    }
-    .nav-link:hover::after,.nav-link.active::after{width:100%}
-    .dropdown-menu{display:none}
-    .dropdown:hover .dropdown-menu{display:block}
-    .mobile-dropdown-menu{display:none}
-    .mobile-dropdown.open .mobile-dropdown-menu{display:block}
-    .hero-section{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .hero-slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
+<section><div class="wrap split">
+<img src="valentines.jpg" alt="Tadriels event styling">
+<div><p class="eyebrow">Why Tadriels</p><h2>Pretty pieces, <em>planned</em> properly</h2>
+<p style="margin:1rem 0">One team for rentals, décor and planning means colours match, pieces arrive together, and setup is handled — no juggling five different vendors on your big day.</p>
+<p style="margin-bottom:1.6rem">Tell us the occasion and the vibe; we'll help you build a package around your budget.</p>
+<a class="btn dark" href="#about">About Us</a></div>
+</div></section>
 
-.hero-slide.active {
-    opacity: 1;
-}
-    .hero-overlay{position:absolute;inset:0;background:radial-gradient(circle at center, rgba(0,0,0,.24), rgba(0,0,0,.64));z-index:1}
-    .hero-content{position:relative;z-index:2;color:#fff;text-align:center}
-    .section-title{
-      font-family:'Cormorant Garamond',serif;
-      font-size:clamp(2.2rem,4vw,3.4rem);
-      text-align:center;
-      font-weight:700;
-      margin-bottom:2rem
-    }
-    .section-title::after{
-      content:'';
-      display:block;
-      width:72px;height:3px;margin:.75rem auto 0;
-      background:linear-gradient(90deg, transparent, var(--gold), transparent)
-    }
-    .rental-card,.inquiry-form-card,.glass-card{
-      background:#fff;border-radius:1rem;overflow:hidden;
-      box-shadow:0 10px 30px rgba(0,0,0,.08);
-      border:1px solid rgba(212,175,55,.14)
-    }
-    .rental-card{border-top:4px solid var(--gold);color:inherit}
-    .rental-card img{width:100%;height:250px;object-fit:cover}
-    .fade-in-up{opacity:0;transform:translateY(24px);transition:all .7s ease}
-    .fade-in-up.visible{opacity:1;transform:translateY(0)}
-    #cart-count,#mobile-cart-count{
-      position:absolute;top:-8px;right:-10px;width:22px;height:22px;border-radius:9999px;
-      background:var(--gold);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff
-    }
-    .drawer,.modal,.lightbox{transition:opacity .25s ease,visibility .25s ease}
-    .drawer-panel{transition:transform .25s ease}
-    footer{background:linear-gradient(135deg,var(--charcoal-gray),#1b1b1b);color:#fff}
-    .hidden-route{display:none!important}
-    .input-error{border-color:#dc2626!important}
-    .status-success{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
-    .status-error{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
-    .status-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-      outline:2px solid var(--gold);outline-offset:2px
-    }
-  </style>
-</head>
-<body>
-  <header class="sticky top-0 z-50 shadow-sm bg-white/95 backdrop-blur">
-    
-    <nav class="container mx-auto px-4 md:px-6 py-4 flex items-center justify-between gap-4">
-      <a href="#home" class="font-logo text-gold text-4xl md:text-5xl" aria-label="Tadriels Events Home">Tadriels Events</a>
+<section class="dark"><div class="wrap center">
+<p class="eyebrow">What Customers Say</p><h2>Loved at <span class="script" style="color:var(--gold2)">every</span> kind of party</h2>
+<p style="max-width:640px;margin:1.2rem auto 0">Birthdays, weddings, showers and community celebrations — our rentals are made to be photographed, played on and remembered. Planning something? Send an inquiry and tell us about it.</p>
+<p style="margin-top:1.8rem"><a class="btn" href="#inquiry">Start Your Inquiry</a></p>
+</div></section>
 
-      <div class="hidden lg:flex items-center gap-8">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <div class="relative dropdown">
-          <a href="#rentals" class="nav-link">Rentals</a>
-          <div class="dropdown-menu absolute left-0 mt-4 bg-white rounded-md shadow-xl py-3 w-56 border border-slate-100" role="menu" aria-label="Rentals submenu">
-            <a href="#rentals-bounce" class="block px-4 py-2 hover:text-gold">Bounce Houses</a>
-            <a href="#rentals-flower" class="block px-4 py-2 hover:text-gold">Flower Walls</a>
-            <a href="#rentals-balloon" class="block px-4 py-2 hover:text-gold">Balloon Décor</a>
-            <a href="#rentals-kids" class="block px-4 py-2 hover:text-gold">Kids' Party Setups</a>
-            <a href="#rentals-wedding" class="block px-4 py-2 hover:text-gold">Wedding Décor</a>
-            <a href="#rentals-misc" class="block px-4 py-2 hover:text-gold">Miscellaneous Rentals</a>
-          </div>
-        </div>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <a href="#discount-code" class="nav-link">Discount Code</a>
-        <a href="#newsletter" class="nav-link">Newsletter</a>
-        <a href="#inquiry" class="nav-link">Inquiry</a>        <a href="#donate" class="nav-link">Donate</a>
-      </div>
+<section><div class="wrap center">
+<p class="eyebrow">Gallery Preview</p><h2>Recent <em>moments</em></h2>
+<div class="gallery">
+<img src="africanday.png" alt="Event décor"><img src="mrose2.png" alt="Flower wall detail">
+<img src="cold-sparkler.jpeg" alt="Cold sparklers"><img src="dry-ice-clouds-1.jpg" alt="Dry ice fog effect">
+</div><p style="margin-top:2rem"><a class="btn" href="#gallery">See Full Gallery</a></p>
+</div></section>
 
-      <div class="flex items-center gap-4">
-        <button id="cart-icon" class="relative hidden md:block" type="button" aria-label="Open cart">
-          <i class="fas fa-shopping-bag text-xl"></i>
-          <span id="cart-count" class="hidden">0</span>
-        </button>
-        <button id="mobile-menu-button" class="lg:hidden" type="button" aria-label="Open mobile menu" aria-expanded="false">
-          <i class="fas fa-bars text-2xl"></i>
-        </button>
-      </div>
-    </nav>
-
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 border-t bg-white">
-      <a href="#home" class="block py-2">Home</a>
-      <a href="#about" class="block py-2">About</a>
-      <div class="mobile-dropdown">
-        <button type="button" class="w-full py-2 flex justify-between items-center" aria-expanded="false">
-          Rentals <i class="fas fa-chevron-down text-sm"></i>
-        </button>
-        <div class="mobile-dropdown-menu pl-4">
-          <a href="#rentals-bounce" class="block py-2">Bounce Houses</a>
-          <a href="#rentals-flower" class="block py-2">Flower Walls</a>
-          <a href="#rentals-balloon" class="block py-2">Balloon Décor</a>
-          <a href="#rentals-kids" class="block py-2">Kids' Party Setups</a>
-          <a href="#rentals-wedding" class="block py-2">Wedding Décor</a>
-          <a href="#rentals-misc" class="block py-2">Miscellaneous Rentals</a>
-        </div>
-      </div>
-      <a href="#gallery" class="block py-2">Gallery</a>
-      <a href="#contact" class="block py-2">Contact</a>
-      <a href="#discount-code" class="block py-2">Discount Code</a>
-      <a href="#newsletter" class="block py-2">Newsletter</a>
-      <a href="#inquiry" class="block py-2">Inquiry</a> <a href="#donate" class="block py-2">Donate</a>
-      <button id="mobile-cart-icon" class="w-full mt-4 py-2 flex items-center justify-center gap-2 border-t" type="button" aria-label="Open cart">
-        <i class="fas fa-shopping-bag"></i> Cart <span id="mobile-cart-count" class="hidden">0</span>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section id="home" class="hero-section">
-      <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/11474201/pexels-photo-11474201.jpeg');"></div>
-      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/265940/pexels-photo-265940.jpeg');"></div>
-      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/2306277/pexels-photo-2306277.jpeg');"></div>
-      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/39005336/pexels-photo-39005336.jpeg');"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-content container mx-auto px-4">
-        <h1 class="font-elegant text-5xl md:text-7xl mb-6">Celebrate in Style</h1>
-        <p class="text-lg md:text-2xl max-w-2xl mx-auto mb-8">Premium event rentals and planning for your unforgettable moments</p>
-        <a href="#checkout" class="btn-primary">Book Your Event</a> <a href="#donate" class="btn-secondary" style="color:#fff;border-color:#fff;margin-left:.75rem;">Support Us</a>
-      </div>
-    </section>
-
-    <div id="page-content"></div>
-
-    <section class="py-20 bg-light-gray">
-      <div class="container mx-auto px-4 text-center fade-in-up">
-        <h2 class="section-title">Ready to Create Magic?</h2>
-        <p class="max-w-2xl mx-auto text-gray-600 mb-8">Let our team bring your vision to life with curated rentals and elegant event planning.</p>
-        <a href="#contact" class="btn-primary">Get Your Free Consultation</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="py-16">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-        <div class="text-center">
-          <h3 class="font-logo text-gold text-4xl mb-2">Tadriels Events</h3>
-          <p class="text-gray-300">Premium Event Rentals & Planning</p>
-        </div>
-        <div class="text-center">
-          <p class="font-semibold mb-2">Quick Links</p>
-          <div class="space-y-1">
-            <p><a href="#home" class="hover:text-gold">Home</a></p>
-            <p><a href="#rentals" class="hover:text-gold">Rentals</a></p>
-            <p><a href="#gallery" class="hover:text-gold">Gallery</a></p>
-            <p><a href="#discount-code" class="hover:text-gold">Discount Code</a></p>
-            <p><a href="#newsletter" class="hover:text-gold">Newsletter</a></p> <p><a href="#donate" class="hover:text-gold">Donate</a></p>
-          </div>
-        </div>
-        <div class="text-center">
-          <p class="font-semibold mb-2">Contact</p>
-          <p><a href="mailto:tadriels24@gmail.com" class="hover:text-gold">tadriels24@gmail.com</a></p>
-          <p><a href="tel:+13653840161" class="hover:text-gold">(365) 384-0161</a></p>
-          <div class="mt-4 flex justify-center gap-4 text-lg">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="text-center text-gray-400 text-sm pt-6 border-t border-white/10">
-        <p>&copy; 2026 Tadriels Event Planner & Rentals. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <div id="cart-sidebar" class="drawer fixed inset-0 bg-black/50 z-50 invisible opacity-0" aria-hidden="true">
-    <div id="cart-sidebar-content" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full">
-      <div class="flex justify-between items-center p-6 border-b">
-        <h2 class="text-2xl font-serif">Your Cart</h2>
-        <button id="close-cart-btn" class="text-3xl" type="button" aria-label="Close cart">&times;</button>
-      </div>
-      <div id="cart-items-container" class="flex-grow p-6 overflow-y-auto"></div>
-      <div class="p-6 border-t">
-        <div id="subtotal" class="text-right text-lg font-serif mb-4"></div>
-        <button id="checkout-btn" type="button" class="w-full btn-primary">Proceed to Checkout</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="confirmation-modal" class="modal fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4 invisible opacity-0" aria-hidden="true">
-    <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl p-6 md:p-8 scale-95 opacity-0" id="modal-card">
-      <h2 class="text-3xl font-serif mb-4">Confirm Your Inquiry</h2>
-      <p id="confirmation-summary" class="text-gray-600 mb-6">Please review your items before sending.</p>
-      <div id="confirmation-list" class="mb-6 border-y py-4 max-h-60 overflow-y-auto"></div>
-      <div class="flex justify-end gap-3">
-        <button id="confirm-no-btn" type="button" class="btn-secondary">Cancel</button>
-        <button id="confirm-yes-btn" type="button" class="btn-primary">Send Inquiry</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="lightbox" class="lightbox fixed inset-0 bg-black/80 z-[70] flex items-center justify-center p-4 invisible opacity-0" aria-hidden="true">
-    <button id="close-lightbox-btn" class="absolute top-4 right-6 text-white text-4xl" type="button" aria-label="Close image">&times;</button>
-    <img id="lightbox-img" src="" alt="Gallery image" class="max-w-full max-h-full rounded-lg shadow-2xl" />
-  </div>
-
-  <div id="toast" class="fixed bottom-5 right-5 bg-charcoal-gray text-white py-3 px-6 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-[80]">Item added to cart!</div>
-
-  <script>
-    (() => {
-      const SERVICE_ID = 'service_bzuwfpo';
-      const PUBLIC_KEY = '7jYqEhkLxexQnPO3z';
-      const INQUIRY_TEMPLATE_ID = 'template_pzsdi9s';
-      const DISCOUNT_CODE = 'MONTH40';
-      const NEWSLETTER_KEY = 'tadriels_newsletter_claimed';
-      const ROUTES = ['home','about','rentals','rentals-bounce','rentals-flower','rentals-balloon','rentals-kids','rentals-wedding','rentals-misc','gallery','contact','discount-code','newsletter','inquiry','donate','checkout'];
-      const ELIGIBLE = ['backdrop','backdrops','flower wall','flower walls','balloon garland','balloon garlands'];
-
-      const $ = (s, r = document) => r.querySelector(s);
-      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-
-      let cart = [];
-      let heroTimer = null;
-      let observer = null;
-      let currentRoute = 'home';
-      let pendingInquiry = null;
-      let newsletterLocked = false;
-      let submittingCheckout = false;
-      let submittingStandalone = false;
-      let newsletterSubmitting = false;
-
-      try {
-        const raw = JSON.parse(localStorage.getItem('tadrielsCart') || '[]');
-        cart = Array.isArray(raw)
-          ? raw.filter(item => item && typeof item.name === 'string' && Number(item.price) >= 0).map(item => ({
-              name: item.name,
-              price: Number(item.price) || 0,
-              quantity: Math.max(1, Number(item.quantity) || 1)
-            }))
-          : [];
-      } catch {
-        cart = [];
-      }
-      try { newsletterLocked = localStorage.getItem(NEWSLETTER_KEY) === 'true'; } catch {}
-
-      const escapeHTML = (v) => String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-      const money = (n) => `CAD ${Number.isFinite(Number(n)) ? Number(n).toFixed(2) : '0.00'}`;
-      const validRoute = (route) => ROUTES.includes(route) ? route : 'home';
-      const getRoute = () => validRoute((location.hash || '#home').slice(1));
-      const saveCart = () => { try { localStorage.setItem('tadrielsCart', JSON.stringify(cart)); } catch {} };
-
-      const subtotal = (items = cart) => items.reduce((a, i) => a + (Number(i.price) || 0) * Math.max(1, Number(i.quantity) || 1), 0);
-      const eligibleDiscount = (items = cart, code = '') => {
-        if (String(code).trim().toUpperCase() !== DISCOUNT_CODE) return 0;
-        return items.reduce((sum, item) => {
-          const name = String(item.name || '').toLowerCase();
-          if (!ELIGIBLE.some(term => name.includes(term))) return sum;
-          return sum + ((Number(item.price) || 0) * Math.max(1, Number(item.quantity) || 1) * 0.4);
-        }, 0);
-      };
-      const totals = (items = cart, code = '') => {
-        const sub = subtotal(items);
-        const disc = eligibleDiscount(items, code);
-        return { sub, disc, total: Math.max(sub - disc, 0) };
-      };
-
-      function updateCounts() {
-        const count = cart.reduce((a, i) => a + Math.max(1, Number(i.quantity) || 1), 0);
-        ['#cart-count', '#mobile-cart-count'].forEach(sel => {
-          const el = $(sel);
-          if (!el) return;
-          if (count > 0) { el.textContent = count; el.classList.remove('hidden'); }
-          else { el.classList.add('hidden'); }
-        });
-      }
-
-      function openCart() {
-        const overlay = $('#cart-sidebar'), panel = $('#cart-sidebar-content');
-        if (!overlay || !panel) return;
-        renderCart();
-        overlay.classList.remove('invisible', 'opacity-0');
-        panel.classList.remove('translate-x-full');
-        overlay.setAttribute('aria-hidden', 'false');
-      }
-      function closeCart() {
-        const overlay = $('#cart-sidebar'), panel = $('#cart-sidebar-content');
-        if (!overlay || !panel) return;
-        panel.classList.add('translate-x-full');
-        overlay.classList.add('opacity-0');
-        setTimeout(() => overlay.classList.add('invisible'), 220);
-        overlay.setAttribute('aria-hidden', 'true');
-      }
-
-      function showToast(msg) {
-        const t = $('#toast');
-        if (!t) return;
-        t.textContent = msg;
-        t.classList.remove('opacity-0');
-        setTimeout(() => t.classList.add('opacity-0'), 1500);
-      }
-
-      function addToCart(name, price) {
-        const p = Math.max(0, Number(price) || 0);
-        if (!name || p <= 0) return;
-        const item = cart.find(x => x.name === name);
-        if (item) item.quantity = Math.max(1, Number(item.quantity) || 1) + 1;
-        else cart.push({ name: String(name), price: p, quantity: 1 });
-        saveCart(); updateCounts(); renderCart(); renderCheckout();
-        showToast(`${name} added to cart`);
-      }
-      function removeFromCart(name) {
-        cart = cart.filter(x => x.name !== name);
-        saveCart(); updateCounts(); renderCart(); renderCheckout();
-      }
-      function setQty(name, qty) {
-        const n = Math.max(1, Number(qty) || 1);
-        const item = cart.find(x => x.name === name);
-        if (!item) return;
-        item.quantity = n;
-        saveCart(); updateCounts(); renderCart(); renderCheckout();
-      }
-
-      function renderCart() {
-        const wrap = $('#cart-items-container'), sub = $('#subtotal'), checkoutBtn = $('#checkout-btn');
-        if (!wrap || !sub || !checkoutBtn) return;
-        if (!cart.length) {
-          wrap.innerHTML = '<p class="text-gray-500">Your cart is empty.</p>';
-          sub.innerHTML = '';
-          checkoutBtn.disabled = true;
-          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
-          return;
-        }
-        checkoutBtn.disabled = false;
-        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        const code = ($('#checkout-discount-code')?.value || '').trim().toUpperCase();
-        const { sub: st, disc, total } = totals(cart, code);
-        wrap.innerHTML = cart.map(item => `
-          <div class="flex justify-between items-center gap-3 border-b py-4">
-            <div>
-              <p class="font-semibold">${escapeHTML(item.name)}</p>
-              <p class="text-sm text-gray-500">${money(item.price)} each</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="number" min="1" value="${item.quantity}" class="w-16 border rounded p-1 focus-ring cart-qty" data-name="${escapeHTML(item.name)}" aria-label="Quantity for ${escapeHTML(item.name)}">
-              <button type="button" class="text-red-500 font-bold cart-remove" data-name="${escapeHTML(item.name)}" aria-label="Remove ${escapeHTML(item.name)}">×</button>
-            </div>
-          </div>
-        `).join('');
-        sub.innerHTML = `
-          <div class="space-y-1 text-sm">
-            <div class="flex justify-between"><span>Subtotal</span><span>${money(st)}</span></div>
-            <div class="flex justify-between"><span>Discount</span><span>${disc > 0 ? `-${money(disc)}` : money(0)}</span></div>
-            <div class="flex justify-between font-bold pt-2 border-t"><span>Total</span><span>${money(total)}</span></div>
-          </div>`;
-      }
-
-      function renderCheckout() {
-        const summary = $('#checkout-summary');
-        const list = $('#services-booked-list');
-        const checkoutForm = $('#checkout-form');
-        if (!summary || !list || !checkoutForm) return;
-        const code = ($('#checkout-discount-code')?.value || '').trim().toUpperCase();
-        const { sub, disc, total } = totals(cart, code);
-        list.innerHTML = cart.length
-          ? cart.map(i => `<p class="text-gray-700"><strong>${i.quantity}x</strong> ${escapeHTML(i.name)} - ${money((Number(i.price)||0) * (Number(i.quantity)||1))}</p>`).join('')
-          : '<p class="text-gray-500">Your cart is empty.</p>';
-        summary.innerHTML = `
-          <div class="space-y-1 text-sm">
-            <div class="flex justify-between"><span>Subtotal</span><span>${money(sub)}</span></div>
-            <div class="flex justify-between"><span>Eligible discount</span><span>${disc > 0 ? `-${money(disc)}` : money(0)}</span></div>
-            <div class="flex justify-between font-bold pt-2 border-t"><span>Total</span><span>${money(total)}</span></div>
-            <p class="pt-2 text-xs text-gray-500">${code === DISCOUNT_CODE ? 'MONTH40 recognized.' : 'Enter MONTH40 to apply eligible discounts.'}</p>
-          </div>`;
-      }
-
-      function startHero() {
-        stopHero();
-        const slides = $$('.hero-slide');
-        if (!slides.length) return;
-        let idx = 0;
-        slides.forEach(s => s.classList.remove('active'));
-        slides[0].classList.add('active');
-        heroTimer = setInterval(() => {
-          slides[idx].classList.remove('active');
-          idx = (idx + 1) % slides.length;
-          slides[idx].classList.add('active');
-        }, 5000);
-      }
-      function stopHero() {
-        if (heroTimer) clearInterval(heroTimer);
-        heroTimer = null;
-      }
-
-      function observeFadeIn() {
-        if (observer) {
-          $$('.fade-in-up:not(.visible)').forEach(el => observer.observe(el));
-          return;
-        }
-        if (!('IntersectionObserver' in window)) {
-          $$('.fade-in-up').forEach(el => el.classList.add('visible'));
-          return;
-        }
-        observer = new IntersectionObserver(entries => {
-          entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.12 });
-        $$('.fade-in-up').forEach(el => observer.observe(el));
-      }
-
-      function openLightbox(src) {
-        const box = $('#lightbox'), img = $('#lightbox-img');
-        if (!box || !img) return;
-        img.src = src;
-        box.classList.remove('invisible', 'opacity-0');
-        box.setAttribute('aria-hidden', 'false');
-      }
-      function closeLightbox() {
-        const box = $('#lightbox');
-        if (!box) return;
-        box.classList.add('invisible', 'opacity-0');
-        box.setAttribute('aria-hidden', 'true');
-      }
-
-      const imgFallback = "this.src='https://placehold.co/600x400/F5F5F5/2C2C2C?text=Image+Unavailable'";
-
-       const rentalCard = (name, img, price, checkoutUrl = '') => `
-  <div class="rental-card fade-in-up">
-    <img src="${img}" alt="${escapeHTML(name)}" onerror="${imgFallback}">
-    <div class="p-5 text-center">
-      <h3 class="text-xl font-serif mb-1">${escapeHTML(name)}</h3>
-      <p class="text-gold font-semibold mb-4">${money(price)}</p>
-      ${
-        checkoutUrl
-          ? `<a href="${checkoutUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-block" aria-label="Book ${escapeHTML(name)}">Book Now</a>`
-          : `<button type="button" class="btn-primary add-to-cart" data-name="${escapeHTML(name)}" data-price="${price}" aria-label="Add ${escapeHTML(name)} to cart">Add to Cart</button>`
-      }
-    </div>
-  </div>`;
-
-      const pages = {
-        about: `<section id="about" class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Our Story</h2><div class="max-w-3xl mx-auto text-center fade-in-up"><p class="text-gray-600 text-lg mb-4">Born from a passion for unforgettable celebrations, Tadriels Events transforms special moments into magical experiences.</p><p class="text-gray-600 text-lg">From intimate gatherings to grand celebrations, our team ensures every detail feels elegant and seamless.</p></div></div></section>`,
-        rentals: `<section id="rentals" class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Our Rentals</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><a href="#rentals-bounce" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/F8C8DC/2C2C2C?text=Bounce+Houses" alt="Bounce Houses category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Bounce Houses</h3><p class="text-gray-500">Fun for all ages</p></div></a><a href="#rentals-flower" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/C7B7FF/2C2C2C?text=Flower+Walls" alt="Flower Walls category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Flower Walls</h3><p class="text-gray-500">Elegant photo backdrops</p></div></a><a href="#rentals-balloon" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/D4AF37/2C2C2C?text=Balloon+Decor" alt="Balloon Decor category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Balloon Décor</h3><p class="text-gray-500">Custom balloon arrangements</p></div></a><a href="#rentals-kids" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/F8C8DC/2C2C2C?text=Kids+Party" alt="Kids party setups category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Kids' Party Setups</h3><p class="text-gray-500">Everything for celebration</p></div></a><a href="#rentals-wedding" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/C7B7FF/2C2C2C?text=Wedding+Decor" alt="Wedding decor category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Wedding Décor</h3><p class="text-gray-500">Luxurious event styling</p></div></a><a href="#rentals-misc" class="rental-card fade-in-up"><img src="https://placehold.co/600x400/D4AF37/2C2C2C?text=Misc" alt="Miscellaneous rentals category"><div class="p-5 text-center"><h3 class="text-xl font-serif">Miscellaneous Rentals</h3><p class="text-gray-500">More premium options</p></div></a></div></div></section>`,
-        gallery: `<section id="gallery" class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Gallery</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="https://images.pexels.com/photos/2788492/pexels-photo-2788492.jpeg" alt="Elegant event table setup"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg" alt="Stylish event decor setup"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="https://images.pexels.com/photos/2062883/pexels-photo-2062883.jpeg" alt="Outdoor event celebration"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="valentines.jpg" alt="Valentine's event decor" onerror="${imgFallback}"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="africanday.png" alt="African Day" onerror="${imgFallback}"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="mrose2.png" alt="Rose@60" onerror="${imgFallback}"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="mrose.png" alt="Rose@60" onerror="${imgFallback}"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="360-booth.jpg" alt="360 booth rental" onerror="${imgFallback}"><img class="gallery-img fade-in-up rounded-lg shadow-lg cursor-pointer object-cover w-full h-64" src="dry-ice-clouds-1.jpg" alt="Dry ice clouds effect" onerror="${imgFallback}"></div></div></section>`,
-        contact: `<section id="contact" class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Get In Touch</h2><div class="max-w-2xl mx-auto bg-light-gray p-8 rounded-xl fade-in-up"><p class="text-center text-gray-600 mb-8">Ready to plan your next event? Reach out to our team today.</p><div class="space-y-6 text-center"><div><i class="fas fa-envelope text-2xl text-gold mb-2"></i><p><a class="text-gold hover:underline" href="mailto:tadriels24@gmail.com">tadriels24@gmail.com</a></p></div><div><i class="fas fa-phone text-2xl text-gold mb-2"></i><p><a class="text-gold hover:underline" href="tel:+13653840161">(365) 384-0161</a></p></div></div></div></div></section>`,
-        donate: `<section id="donate" class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Support Tadriels Events</h2><div class="max-w-3xl mx-auto text-center fade-in-up"><p class="text-gray-600 text-lg mb-4">Love what we do? Your support helps Tadriels Events keep creating elegant, unforgettable celebrations for our community.</p><p class="text-gray-600 mb-8">Choose a one-time amount in Canadian dollars. For a custom amount, you will enter it on Square's secure checkout.</p><div class="flex flex-wrap justify-center gap-4 mb-8"><a href="https://square.link/u/r5F7juVf" target="_blank" rel="noopener noreferrer" class="btn-primary">$10</a><a href="https://square.link/u/w44E7WnG" target="_blank" rel="noopener noreferrer" class="btn-primary">$20</a><a href="https://square.link/u/tI3WE4xJ" target="_blank" rel="noopener noreferrer" class="btn-primary">$30</a><a href="https://square.link/u/Z1kbtjmj" target="_blank" rel="noopener noreferrer" class="btn-primary">$50</a><a href="https://square.link/u/wuHGOXbS" target="_blank" rel="noopener noreferrer" class="btn-secondary">Custom Amount</a></div><p class="text-sm text-gray-500"><i class="fas fa-lock mr-2"></i>Secure checkout powered by Square. Thank you for supporting Tadriels Events!</p></div></div></section>`, discount: `<section id="discount-code" class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Your Discount Code</h2><div class="max-w-2xl mx-auto text-center bg-light-gray p-8 rounded-2xl shadow-md fade-in-up"><p class="text-gray-600 mb-4">Use this code at checkout or in your inquiry for 40% off eligible backdrops and balloon garlands.</p><div class="inline-block bg-white border-2 border-gold rounded-2xl px-8 py-4 mb-4"><p class="text-xs uppercase tracking-widest text-gray-500">Promo Code</p><p class="text-4xl font-bold text-gold">MONTH40</p></div><p class="text-sm text-gray-500">Valid this month only.</p></div></div></section>`,
-        newsletter: `<section id="newsletter" class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Newsletter</h2><div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in-up"><div class="p-6 text-center text-white" style="background: linear-gradient(90deg, #4f46e5, #7c3aed);"><span class="bg-white/20 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10">Limited Time Member Perk</span><h3 class="text-4xl font-black mt-3">Save <span>40%</span> This Month</h3><p class="text-indigo-100 text-sm mt-1">Exclusive rates on premium backdrops & balloon garlands.</p></div><div class="p-8"><form id="newsletter-form" class="space-y-4" novalidate><div><label for="newsletter-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">First Name</label><input id="newsletter-name" name="newsletter_name" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus-ring" required></div><div><label for="newsletter-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Email Address</label><input id="newsletter-email" type="email" name="newsletter_email" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus-ring" required></div><button type="submit" id="newsletter-btn" class="w-full py-4 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl">Claim My Discount Code</button></form><div id="newsletter-status" class="mt-4 p-4 rounded-xl text-sm font-medium border hidden"></div></div></div></div></section>`,
-        inquiry: `<section id="inquiry" class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Event Inquiry</h2><p class="text-center text-gray-600 text-lg mb-10 max-w-2xl mx-auto">Tell us about your event and what you are looking for. This inquiry form is separate from checkout.</p><div class="inquiry-form-card max-w-4xl mx-auto p-6 md:p-10 fade-in-up"><form id="standalone-inquiry-form" class="space-y-6" novalidate><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1">Event Type</label><input name="event_type" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Guest Count</label><input name="guest_count" type="number" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Preferred Date</label><input name="preferred_date" type="date" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Preferred Time</label><input name="preferred_time" type="time" class="w-full p-3 border rounded-lg focus-ring"></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Venue</label><input name="venue" class="w-full p-3 border rounded-lg focus-ring"></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Services Requested</label><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"><label><input type="checkbox" name="services" value="Backdrops" class="mr-2">Backdrops</label><label><input type="checkbox" name="services" value="Balloon Garlands" class="mr-2">Balloon Garlands</label><label><input type="checkbox" name="services" value="Bounce Houses" class="mr-2">Bounce Houses</label><label><input type="checkbox" name="services" value="Wedding Decor" class="mr-2">Wedding Décor</label></div></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Discount Code</label><input name="discount_code" value="MONTH40" class="w-full p-3 border rounded-lg focus-ring"></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Additional Message</label><textarea name="inquiry_message" rows="4" class="w-full p-3 border rounded-lg focus-ring"></textarea></div><div><label class="block text-sm font-medium mb-1">Full Name</label><input name="inquiry_name" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Email</label><input name="inquiry_email" type="email" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Phone</label><input name="inquiry_phone" type="tel" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Preferred Contact Method</label><select name="contact_method" class="w-full p-3 border rounded-lg focus-ring"><option>Email</option><option>Phone</option><option>Text</option></select></div></div><div class="flex justify-center pt-2"><button type="submit" class="btn-primary"><i class="fas fa-paper-plane mr-2"></i> Send Event Inquiry</button></div><div id="standalone-inquiry-status" class="text-center text-sm"></div></form><div id="standalone-inquiry-success" class="hidden text-center py-8"><i class="fas fa-circle-check text-5xl text-green-600 mb-4"></i><h3 class="text-3xl font-serif mb-3">Inquiry Received!</h3><p class="text-gray-600 mb-6">Thank you! We've received your event inquiry and will get back to you shortly.</p><a href="#home" class="text-gold hover:underline">← Return to Home</a></div></div></div></section>`,
-        checkout: `<section id="checkout" class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Checkout</h2><div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-2xl shadow-md fade-in-up"><div id="services-booked-list" class="mb-6"></div><div id="checkout-summary" class="mb-8"></div><form id="checkout-form" class="space-y-6" novalidate><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1">Celebrant / Event Name</label><input name="celebrant_name" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Event Date</label><input name="event_date" type="date" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Event Time</label><input name="event_time" type="time" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Event Type</label><input name="event_type" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Guest Count</label><input name="guest_count" type="number" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Venue / Location</label><input name="venue" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Customer Name</label><input name="customer_name" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Customer Email</label><input name="customer_email" type="email" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Customer Phone</label><input name="customer_phone" type="tel" class="w-full p-3 border rounded-lg focus-ring" required></div><div><label class="block text-sm font-medium mb-1">Preferred Contact Method</label><select name="preferred_contact_method" class="w-full p-3 border rounded-lg focus-ring"><option>Email</option><option>Phone</option><option>Text</option></select></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Discount Code</label><input id="checkout-discount-code" name="discount_code" value="MONTH40" class="w-full p-3 border rounded-lg focus-ring"></div><div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Additional Details / Special Requests</label><textarea name="message" rows="4" class="w-full p-3 border rounded-lg focus-ring"></textarea></div></div><div class="flex justify-center pt-2"><button type="submit" class="btn-primary">Review Inquiry</button></div></form></div><div id="success-message" class="hidden max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-md text-center"><h3 class="text-3xl font-serif text-green-600 mb-4">Thank You!</h3><p class="text-gray-600 mb-6">Your inquiry has been sent successfully.</p><a href="#home" class="text-gold hover:underline">← Return to Home</a></div></div></section>`
-      };
-
-      const rentals = {
-        'rentals-bounce': `<section class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Bounce Houses</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${rentalCard('Classic Rainbow Bounce House', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Rainbow+Bounce', 150)}${rentalCard('Princess Bounce House', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Princess+Bounce', 175)}${rentalCard('Sports Bounce House', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Sports+Bounce', 175)}</div></div></section>`,
-        'rentals-flower': `<section class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Flower Walls</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-${rentalCard('Blush Pink Flower Wall', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Blush+Wall', 250)}
-${rentalCard('Lavender Dream Wall', 'https://placehold.co/600x400/C7B7FF/2C2C2C?text=Lavender+Wall', 250)}
-<div class="rental-card fade-in-up">
-  <img src="https://placehold.co/600x400/D4AF37/2C2C2C?text=Gold+Wall" alt="Gold Glitter Wall" onerror="${imgFallback}">
-  <div class="p-5 text-center">
-    <h3 class="text-xl font-serif mb-1">Gold Glitter Wall</h3>
-    <p class="text-gold font-semibold mb-4">${money(300)}</p>
-    <a href="https://checkout.square.site/merchant/MLX7GVT2ABN8J/checkout/RVLJBKZKF7VPYSQCEM4OPF3Z?src=sheet"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn-primary inline-block"
-       aria-label="Book Gold Glitter Wall">
-       Book Now
-    </a>
-  </div>
+<section class="cta"><div class="wrap">
+<h2>Your date is <span class="script" style="color:var(--gold2)">waiting</span></h2>
+<p style="margin-bottom:2rem">Popular weekends book up fast — lock in your rentals today.</p>
+<a class="btn" href="#inquiry">Book Now</a>
+</div></section>
 </div>
-</div></div></section>`,
-        'rentals-balloon': `<section class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Balloon Décor</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${rentalCard('Balloon Garland Arch', 'https://placehold.co/600x400/D4AF37/2C2C2C?text=Garland', 200)}${rentalCard('Organic Balloon Collection', 'https://placehold.co/600x400/D4AF37/2C2C2C?text=Organic', 300)}${rentalCard('Helium Balloon Bouquet', 'https://placehold.co/600x400/D4AF37/2C2C2C?text=Bouquet', 100)}</div></div></section>`,
-        'rentals-kids': `<section class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Kids' Party Setups</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${rentalCard('Kids Party Table & Chairs', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Tables', 75)}${rentalCard('Character Cutout Pack', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Cutouts', 60)}${rentalCard('Party Banner Collection', 'https://placehold.co/600x400/F8C8DC/2C2C2C?text=Banners', 40)}</div></div></section>`,
-        'rentals-wedding': `<section class="py-20"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Wedding Décor</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${rentalCard('Elegant Table Linens', 'https://placehold.co/600x400/C7B7FF/2C2C2C?text=Linens', 25)}${rentalCard('Chiavari Chairs', 'https://placehold.co/600x400/C7B7FF/2C2C2C?text=Chairs', 8)}${rentalCard('Wedding Arch', 'https://placehold.co/600x400/C7B7FF/2C2C2C?text=Arch', 400)}</div></div></section>`,
-        'rentals-misc': `<section class="py-20 bg-light-gray"><div class="container mx-auto px-4"><h2 class="section-title fade-in-up">Miscellaneous Rentals</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${rentalCard('Cold Sparklers', 'cold-sparkler.jpeg', 150)}${rentalCard('Dry Ice Fog Machine', 'dry-ice-clouds-1.jpg', 400)}${rentalCard('360° Video Booth', '360-booth.jpg', 500)}${rentalCard('Round Banquet Tables', 'https://placehold.co/600x400/D4AF37/2C2C2C?text=Tables', 15)}${rentalCard('Gold Chiavari Chairs', 'https://placehold.co/600x400/D4AF37/2C2C2C?text=Chairs', 8)}</div></div></section>`
-      };
 
-      function setActive(hash){
-        $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
-      }
+<!-- ABOUT -->
+<div class="page" id="page-about">
+<div class="pagehero"><p class="eyebrow">About</p><h1>Meet <span class="script">Tadriels</span></h1></div>
+<section><div class="wrap split">
+<img src="https://images.pexels.com/photos/265940/pexels-photo-265940.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Elegant event table">
+<div><h2>Event planning &amp; rentals, done with care</h2>
+<p style="margin:1rem 0">Tadriels Event Planning and Rentals helps hosts celebrate in style — premium rental pieces, décor styling and planning support for birthdays, weddings, showers and community events.</p>
+<p style="margin-bottom:1.6rem">From a single flower wall to a full room transformation, we bring the pieces and the polish.</p>
+<a class="btn" href="#inquiry">Plan With Us</a></div>
+</div></section></div>
 
-      function closeMobileMenu(){
-        const menu = $('#mobile-menu');
-        const btn = $('#mobile-menu-button');
-        const dd = $('.mobile-dropdown');
-        if (menu) menu.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (dd) {
-          dd.classList.remove('open');
-          dd.querySelector('button')?.setAttribute('aria-expanded', 'false');
-        }
-      }
+<!-- RENTALS INDEX -->
+<div class="page" id="page-rentals">
+<div class="pagehero"><p class="eyebrow">Rentals</p><h1>Our <span class="script">Collections</span></h1><p>Pick a collection to see pieces and pricing.</p></div>
+<section><div class="wrap"><div class="grid" id="collectionGrid" style="margin-top:0"></div></div></section>
+</div>
 
-      function setValidationState(input, ok){
-        if (!input) return;
-        input.classList.toggle('input-error', !ok);
-      }
+<!-- GALLERY -->
+<div class="page" id="page-gallery">
+<div class="pagehero"><p class="eyebrow">Gallery</p><h1>Moments we've <span class="script">styled</span></h1></div>
+<section><div class="wrap"><div class="gallery" style="margin-top:0">
+<img src="valentines.jpg" alt="Valentine's setup"><img src="africanday.png" alt="Africa Day décor">
+<img src="mrose.png" alt="Rose flower wall"><img src="mrose2.png" alt="Flower wall">
+<img src="360-booth.jpg" alt="360 booth"><img src="cold-sparkler.jpeg" alt="Cold sparklers">
+<img src="dry-ice-clouds-1.jpg" alt="Dry ice clouds">
+<img src="https://images.pexels.com/photos/11474201/pexels-photo-11474201.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Celebration">
+<img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Wedding">
+</div></div></section></div>
 
-      function showStatus(el, msg, type){
-        if (!el) return;
-        el.classList.remove('hidden','status-success','status-error','status-info');
-        el.classList.add(type === 'success' ? 'status-success' : type === 'error' ? 'status-error' : 'status-info');
-        el.textContent = msg;
-      }
+<!-- CATEGORY PAGES (items rendered by script) -->
+<div class="page" id="page-bounce"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Bounce <span class="script">Houses</span></h1></div><section><div class="wrap"><div class="grid cat" data-cat="bounce" style="margin-top:0"></div></div></section></div>
+<div class="page" id="page-flower"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Flower <span class="script">Walls</span></h1><p>Ask us for pricing and colour options.</p></div><section><div class="wrap"><div class="grid cat" data-cat="flower" style="margin-top:0"></div></div></section></div>
+<div class="page" id="page-balloon"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Balloon <span class="script">Décor</span></h1></div><section><div class="wrap"><div class="grid cat" data-cat="balloon" style="margin-top:0"></div></div></section></div>
+<div class="page" id="page-kids"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Kids <span class="script">Party</span></h1></div><section><div class="wrap"><div class="grid cat" data-cat="kids" style="margin-top:0"></div></div></section></div>
+<div class="page" id="page-wedding"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Wedding <span class="script">Décor</span></h1></div><section><div class="wrap"><div class="grid cat" data-cat="wedding" style="margin-top:0"></div></div></section></div>
+<div class="page" id="page-misc"><div class="pagehero"><p class="eyebrow">Rentals</p><h1>Miscellaneous <span class="script">&amp; Effects</span></h1></div><section><div class="wrap"><div class="grid cat" data-cat="misc" style="margin-top:0"></div></div></section></div>
 
-      function bindGlobal(){
-        if (document.body.dataset.bound === 'true') return;
-        document.body.dataset.bound = 'true';
+<!-- DONATE -->
+<div class="page" id="page-donate">
+<div class="pagehero"><p class="eyebrow">Support Us</p><h1>Support <span class="script">Tadriels</span></h1><p>Every contribution helps us grow our rental collection and serve more celebrations.</p></div>
+<section><div class="wrap"><div class="donategrid">
+<div class="card"><div class="body"><p class="big">$10</p><p>A little love</p><a class="btn" target="_blank" rel="noopener" href="https://square.link/u/r5F7juVf">Donate $10</a></div></div>
+<div class="card"><div class="body"><p class="big">$20</p><p>Party booster</p><a class="btn" target="_blank" rel="noopener" href="https://square.link/u/w44E7WnG">Donate $20</a></div></div>
+<div class="card"><div class="body"><p class="big">$30</p><p>Décor fund</p><a class="btn" target="_blank" rel="noopener" href="https://square.link/u/tI3WE4xJ">Donate $30</a></div></div>
+<div class="card"><div class="body"><p class="big">$50</p><p>Celebration sponsor</p><a class="btn" target="_blank" rel="noopener" href="https://square.link/u/Z1kbtjmj">Donate $50</a></div></div>
+<div class="card"><div class="body"><p class="big">Custom</p><p>Any amount</p><a class="btn" target="_blank" rel="noopener" href="https://square.link/u/wuHGOXbS">Donate Custom</a></div></div>
+</div><p class="center" style="margin-top:2rem;color:var(--mut)">Secure checkout powered by Square.</p></div></section></div>
 
-        document.addEventListener('click', (e) => {
-          const nav = e.target.closest('a[href^="#"]');
-          if (nav) {
-            const hash = nav.getAttribute('href');
-            if (hash && ROUTES.includes(hash.slice(1))) {
-              e.preventDefault();
-              location.hash = hash;
-              closeMobileMenu();
-            }
-          }
+<!-- INQUIRY -->
+<div class="page" id="page-inquiry">
+<div class="pagehero"><p class="eyebrow">Book Now</p><h1>Event <span class="script">Inquiry</span></h1><p>Tell us about your celebration — we'll reply to confirm availability.</p></div>
+<section style="padding-top:1rem"><div class="wrap">
+<form id="inquiryForm">
+<div><label for="iqName">Your name</label><input id="iqName" required></div>
+<div><label for="iqEmail">Email</label><input id="iqEmail" type="email" required></div>
+<div><label for="iqPhone">Phone</label><input id="iqPhone" type="tel"></div>
+<div><label for="iqDate">Event date</label><input id="iqDate" type="date"></div>
+<div><label for="iqType">Event type</label><select id="iqType"><option>Birthday</option><option>Wedding</option><option>Baby / Bridal Shower</option><option>Corporate</option><option>Community</option><option>Other</option></select></div>
+<div><label for="iqMsg">What are you dreaming up?</label><textarea id="iqMsg" placeholder="Rentals you're interested in, colours, venue, guest count…"></textarea></div>
+<button class="btn" type="submit">Send Inquiry</button>
+</form></div></section></div>
 
-          const add = e.target.closest('.add-to-cart');
-          if (add) { addToCart(add.dataset.name, add.dataset.price); return; }
+<!-- CHECKOUT -->
+<div class="page" id="page-checkout">
+<div class="pagehero"><p class="eyebrow">Checkout</p><h1>Confirm Your <span class="script">Booking</span></h1><p>Send your cart as a booking request — no payment taken online. We confirm availability and details with you.</p></div>
+<section style="padding-top:1rem"><div class="wrap">
+<div id="checkoutSummary" style="max-width:640px;margin:0 auto"></div>
+<form id="checkoutForm">
+<div><label for="coName">Your name</label><input id="coName" required></div>
+<div><label for="coEmail">Email</label><input id="coEmail" type="email" required></div>
+<div><label for="coPhone">Phone</label><input id="coPhone" type="tel"></div>
+<div><label for="coDate">Event date</label><input id="coDate" type="date" required></div>
+<div><label for="coAddr">Delivery address / venue</label><input id="coAddr"></div>
+<div><label for="coMsg">Notes</label><textarea id="coMsg"></textarea></div>
+<button class="btn" type="submit">Send Booking Request</button>
+</form></div></section></div>
 
-          const remove = e.target.closest('.cart-remove');
-          if (remove) { removeFromCart(remove.dataset.name); return; }
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+<div class="pagehero"><p class="eyebrow">Contact</p><h1>Get in <span class="script">Touch</span></h1></div>
+<section><div class="wrap center">
+<p style="font-size:1.2rem">📞 <a href="tel:+13653840161">(365) 384-0161</a></p>
+<p style="font-size:1.2rem;margin:.8rem 0 2rem">✉️ <a href="mailto:tadriels24@gmail.com">tadriels24@gmail.com</a></p>
+<a class="btn" href="#inquiry">Send an Inquiry</a>
+</div></section></div>
+</main>
 
-          const qty = e.target.closest('.cart-qty');
-          if (qty) { setQty(qty.dataset.name, qty.value); return; }
+<footer><div class="wrap"><div class="fgrid">
+<div><p class="logo">Tadriels</p><p>Event Planning &amp; Rentals — premium pieces for celebrations of every kind.</p></div>
+<div><h3>Explore</h3><p><a href="#about">About</a><br><a href="#rentals">Rentals</a><br><a href="#gallery">Gallery</a><br><a href="#donate">Donate</a></p></div>
+<div><h3>Collections</h3><p><a href="#bounce">Bounce Houses</a><br><a href="#flower">Flower Walls</a><br><a href="#balloon">Balloon Décor</a><br><a href="#wedding">Wedding Décor</a></p></div>
+<div><h3>Contact</h3><p><a href="tel:+13653840161">(365) 384-0161</a><br><a href="mailto:tadriels24@gmail.com">tadriels24@gmail.com</a><br><a href="#inquiry">Book Your Event</a></p></div>
+</div><p style="text-align:center;margin-top:2.5rem;font-size:.85rem">© <span id="yr"></span> Tadriels Event Planning and Rentals. All rights reserved.</p>
+</div></footer>
 
-          const img = e.target.closest('.gallery-img');
-          if (img) openLightbox(img.src);
-        });
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<header><h3>Your Cart</h3><button class="cartbtn" id="cartClose" aria-label="Close cart">✕</button></header>
+<div class="items" id="cartItems"></div>
+<div class="foot"><p style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="cartTotal">$0</b></p>
+<a class="btn" href="#checkout" id="toCheckout" style="text-align:center">Checkout</a>
+<p style="font-size:.82rem;color:var(--mut)">Booking request only — we confirm availability before any payment.</p></div>
+</aside>
 
-        $('#mobile-menu-button')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const menu = $('#mobile-menu');
-          if (!menu) return;
-          const hidden = menu.classList.toggle('hidden');
-          e.currentTarget.setAttribute('aria-expanded', String(!hidden));
-        });
-
-        $('.mobile-dropdown > button')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const p = $('.mobile-dropdown');
-          p?.classList.toggle('open');
-          e.currentTarget.setAttribute('aria-expanded', p?.classList.contains('open') ? 'true' : 'false');
-        });
-
-        $('#cart-icon')?.addEventListener('click', openCart);
-        $('#mobile-cart-icon')?.addEventListener('click', openCart);
-        $('#close-cart-btn')?.addEventListener('click', closeCart);
-        $('#cart-sidebar')?.addEventListener('click', (e) => { if (e.target.id === 'cart-sidebar') closeCart(); });
-
-        $('#checkout-btn')?.addEventListener('click', () => {
-          closeCart();
-          location.hash = '#checkout';
-        });
-
-        $('#close-lightbox-btn')?.addEventListener('click', closeLightbox);
-        $('#lightbox')?.addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
-
-        $('#confirm-no-btn')?.addEventListener('click', () => $('#confirmation-modal')?.classList.add('invisible','opacity-0'));
-        $('#confirmation-modal')?.addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') $('#confirmation-modal')?.classList.add('invisible','opacity-0'); });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeLightbox();
-            closeCart();
-            $('#confirmation-modal')?.classList.add('invisible','opacity-0');
-          }
-        });
-
-        window.addEventListener('hashchange', () => renderRoute(getRoute()));
-      }
-
-      function bindPageForms(){
-        const newsletter = $('#newsletter-form');
-        if (newsletter && !newsletter.dataset.bound) {
-          newsletter.dataset.bound = 'true';
-          newsletter.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const status = $('#newsletter-status');
-            const btn = $('#newsletter-btn');
-            const name = $('#newsletter-name')?.value.trim();
-            const email = $('#newsletter-email')?.value.trim();
-            if (!status || !btn) return;
-
-            setValidationState($('#newsletter-name'), !!name);
-            setValidationState($('#newsletter-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
-
-            if (!name) return showStatus(status, 'Please enter your first name.', 'error');
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showStatus(status, 'Please enter a valid email address.', 'error');
-            if (newsletterLocked) return showStatus(status, 'This browser has already claimed MONTH13.', 'info');
-            if (newsletterSubmitting) return;
-
-            newsletterSubmitting = true;
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-            showStatus(status, 'Sending your code...', 'info');
-
-            try {
-              await emailjs.send(SERVICE_ID, INQUIRY_TEMPLATE_ID, {
-                subscriber_name: name,
-                email_address: email,
-                discount_amount: 13,
-                discount_code: DISCOUNT_CODE
-              });
-              newsletterLocked = true;
-              try { localStorage.setItem(NEWSLETTER_KEY, 'true'); } catch {}
-              showStatus(status, `Success! Your MONTH13 code has been sent to ${email}.`, 'success');
-              newsletter.reset();
-            } catch {
-              showStatus(status, 'We could not send your code right now. Please try again.', 'error');
-            } finally {
-              newsletterSubmitting = false;
-              btn.disabled = false;
-              btn.textContent = 'Claim My Discount Code';
-            }
-          });
-        }
-
-        const stand = $('#standalone-inquiry-form');
-        if (stand && !stand.dataset.bound) {
-          stand.dataset.bound = 'true';
-          stand.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const status = $('#standalone-inquiry-status');
-            const success = $('#standalone-inquiry-success');
-            const btn = stand.querySelector('button[type="submit"]');
-            if (!status || !btn || submittingStandalone) return;
-
-            const required = ['event_type', 'guest_count', 'preferred_date', 'inquiry_name', 'inquiry_email', 'inquiry_phone'];
-            let ok = true;
-            required.forEach(name => {
-              const el = stand.elements[name];
-              const valid = !!String(el?.value || '').trim();
-              setValidationState(el, valid);
-              ok = ok && valid;
-            });
-            const email = stand.elements.inquiry_email?.value.trim() || '';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-              setValidationState(stand.elements.inquiry_email, false);
-              ok = false;
-            }
-            if (!ok) return showStatus(status, 'Please complete all required fields.', 'error');
-
-            const payload = {
-              event_type: stand.elements.event_type.value,
-              guest_count: stand.elements.guest_count.value,
-              preferred_date: stand.elements.preferred_date.value,
-              preferred_time: stand.elements.preferred_time.value || '',
-              venue: stand.elements.venue.value || '',
-              services: Array.from(stand.querySelectorAll('input[name="services"]:checked')).map(i => i.value).join(', ') || 'Not specified',
-              discount_code: (stand.elements.discount_code.value || '').trim().toUpperCase(),
-              inquiry_message: stand.elements.inquiry_message.value || '',
-              inquiry_name: stand.elements.inquiry_name.value,
-              inquiry_email: stand.elements.inquiry_email.value,
-              inquiry_phone: stand.elements.inquiry_phone.value,
-              contact_method: stand.elements.contact_method.value
-            };
-
-            submittingStandalone = true;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
-            showStatus(status, 'Sending your inquiry...', 'info');
-
-            try {
-              await emailjs.send(SERVICE_ID, INQUIRY_TEMPLATE_ID, payload);
-              stand.classList.add('hidden');
-              success.classList.remove('hidden');
-              showStatus(status, 'Inquiry sent successfully.', 'success');
-            } catch {
-              showStatus(status, 'Sorry, we could not send your inquiry. Please try again.', 'error');
-            } finally {
-              submittingStandalone = false;
-              btn.disabled = false;
-              btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Send Event Inquiry';
-            }
-          });
-        }
-
-        const checkout = $('#checkout-form');
-        if (checkout && !checkout.dataset.bound) {
-          checkout.dataset.bound = 'true';
-          checkout.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!cart.length) return alert('Your cart is empty.');
-
-            const required = ['celebrant_name','event_date','event_time','event_type','guest_count','venue','customer_name','customer_email','customer_phone'];
-            let ok = true;
-            required.forEach(name => {
-              const el = checkout.elements[name];
-              const valid = !!String(el?.value || '').trim();
-              setValidationState(el, valid);
-              ok = ok && valid;
-            });
-            const email = checkout.elements.customer_email?.value.trim() || '';
-            const phone = checkout.elements.customer_phone?.value.trim() || '';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-              setValidationState(checkout.elements.customer_email, false);
-              ok = false;
-            }
-            if (phone.replace(/\D/g, '').length < 7) {
-              setValidationState(checkout.elements.customer_phone, false);
-              ok = false;
-            }
-            if (!ok) return alert('Please complete all required fields.');
-
-            pendingInquiry = {
-              celebrant_name: checkout.elements.celebrant_name.value,
-              event_date: checkout.elements.event_date.value,
-              event_time: checkout.elements.event_time.value,
-              event_type: checkout.elements.event_type.value,
-              guest_count: checkout.elements.guest_count.value,
-              venue: checkout.elements.venue.value,
-              customer_name: checkout.elements.customer_name.value,
-              customer_email: checkout.elements.customer_email.value,
-              customer_phone: checkout.elements.customer_phone.value,
-              preferred_contact_method: checkout.elements.preferred_contact_method.value,
-              discount_code: (checkout.elements.discount_code.value || '').trim().toUpperCase(),
-              message: checkout.elements.message.value || '',
-              cart_items: cart.map(i => `${i.quantity}x ${i.name} - ${money((Number(i.price)||0) * (Number(i.quantity)||1))}`).join('\n')
-            };
-
-            const t = totals(cart, pendingInquiry.discount_code);
-            $('#confirmation-summary').textContent = `Subtotal: ${money(t.sub)} | Discount: ${t.disc > 0 ? `-${money(t.disc)}` : money(0)} | Total: ${money(t.total)}`;
-            $('#confirmation-list').innerHTML = `<div class="space-y-1">${cart.map(i => `<p><strong>${i.quantity}x</strong> ${escapeHTML(i.name)} - ${money((Number(i.price)||0) * (Number(i.quantity)||1))}</p>`).join('')}</div>`;
-            $('#confirmation-modal')?.classList.remove('invisible','opacity-0');
-          });
-        }
-
-        const confirmYes = $('#confirm-yes-btn');
-        if (confirmYes && !confirmYes.dataset.bound) {
-          confirmYes.dataset.bound = 'true';
-          confirmYes.addEventListener('click', async () => {
-            if (!pendingInquiry || submittingCheckout) return;
-            submittingCheckout = true;
-            confirmYes.disabled = true;
-            confirmYes.textContent = 'Sending...';
-            const SERVICE_ID = 'service_bzuwfpo';
-const PUBLIC_KEY = '7jYqEhkLxexQnPO3z';
-const INQUIRY_TEMPLATE_ID = 'template_pzsdi9s';
-
-            try {
-              const t = totals(cart, pendingInquiry.discount_code);
-
-await emailjs.send(
-  SERVICE_ID,
-  INQUIRY_TEMPLATE_ID,
-  {
-    ...pendingInquiry,
-    subtotal: t.sub.toFixed(2),
-    discount: t.disc.toFixed(2),
-    total: t.total.toFixed(2),
-
-    // Same inquiry-style fields
-    inquiry_name: pendingInquiry.customer_name,
-    inquiry_email: pendingInquiry.customer_email,
-    inquiry_phone: pendingInquiry.customer_phone,
-    inquiry_message: pendingInquiry.message,
-
-    // Checkout details
-    event_type: pendingInquiry.event_type,
-    guest_count: pendingInquiry.guest_count,
-    preferred_date: pendingInquiry.event_date,
-    preferred_time: pendingInquiry.event_time,
-    venue: pendingInquiry.venue,
-    contact_method: pendingInquiry.preferred_contact_method,
-    discount_code: pendingInquiry.discount_code,
-    services: pendingInquiry.cart_items
-  }
-);
-            } catch {
-              alert('Failed to send. Please try again.');
-            } finally {
-              submittingCheckout = false;
-              confirmYes.disabled = false;
-              confirmYes.textContent = 'Send Inquiry';
-            }
-          });
-        }
-
-        const checkoutDiscount = $('#checkout-discount-code');
-        if (checkoutDiscount && !checkoutDiscount.dataset.bound) {
-          checkoutDiscount.dataset.bound = 'true';
-          checkoutDiscount.addEventListener('input', () => {
-            renderCheckout();
-            renderCart();
-          });
-        }
-      }
-
-      function renderRoute(route){
-        currentRoute = validRoute(route);
-        $('#page-content').innerHTML = '';
-        const home = $('#home');
-        if (home) home.style.display = currentRoute === 'home' ? 'flex' : 'none';
-
-        const map = {
-          about: pages.about,
-          rentals: pages.rentals,
-          gallery: pages.gallery,
-          contact: pages.contact, donate: pages.donate,
-          'discount-code': pages.discount,
-          newsletter: pages.newsletter,
-          inquiry: pages.inquiry,
-          checkout: pages.checkout,
-          'rentals-bounce': rentals['rentals-bounce'],
-          'rentals-flower': rentals['rentals-flower'],
-          'rentals-balloon': rentals['rentals-balloon'],
-          'rentals-kids': rentals['rentals-kids'],
-          'rentals-wedding': rentals['rentals-wedding'],
-          'rentals-misc': rentals['rentals-misc']
-        };
-
-        if (currentRoute === 'home') startHero(); else stopHero();
-        if (map[currentRoute]) $('#page-content').innerHTML = map[currentRoute];
-
-        if (currentRoute === 'checkout') renderCheckout();
-        updateCounts();
-        renderCart();
-        bindPageForms();
-        observeFadeIn();
-        setActive(`#${currentRoute}`);
-        closeCart();
-        closeMobileMenu();
-        requestAnimationFrame(() => {
-          if (currentRoute !== 'home') window.scrollTo({ top: 0, behavior: 'auto' });
-        });
-      }
-
-      function init() {
-        try { emailjs.init(PUBLIC_KEY); } catch {}
-        bindGlobal();
-        renderRoute(getRoute());
-        if (!location.hash) history.replaceState(null, '', '#home');
-      }
-
-      window.addEventListener('load', init, { once: true });
-    })();
-  </script>
-</body>
-</html>
+<script>
+var PX=function(id){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=900';};
+var COLLECTIONS=[
+ {id:'bounce',name:'Bounce Houses',img:PX(2306277),desc:'Classic Rainbow, Princess and Sports bounce houses.'},
+ {id:'flower',name:'Flower Walls',img:'mrose.png',desc:'Lush floral backdrops for photos and head tables.'},
+ {id:'balloon',name:'Balloon Décor',img:PX(2788492),desc:'Garland arches, organic installs and bouquets.'},
+ {id:'kids',name:'Kids Party',img:PX(2062883),desc:'Kids tables, cutouts and banners.'},
+ {id:'wedding',name:'Wedding Décor',img:PX(1045541),desc:'Arches, chiavari chairs and linens.'},
+ {id:'misc',name:'Miscellaneous & Effects',img:'360-booth.jpg',desc:'360 booth, sparklers, fog, tables and more.'}
+];
+var ITEMS=[
+ {cat:'bounce',name:'Classic Rainbow Bounce',price:150,img:PX(2306277),desc:'The colourful classic every kid runs to first.'},
+ {cat:'bounce',name:'Princess Bounce',price:175,img:PX(2062883),desc:'A royal bounce house for little princesses.'},
+ {cat:'bounce',name:'Sports Bounce',price:175,img:PX(11474201),desc:'For the future all-stars at the party.'},
+ {cat:'flower',name:'Classic Rose Flower Wall',price:null,img:'mrose.png',desc:'Timeless roses in a full, lush wall.'},
+ {cat:'flower',name:'Blush Garden Flower Wall',price:null,img:'mrose2.png',desc:'Soft blush blooms for showers and weddings.'},
+ {cat:'flower',name:'Custom Colour Flower Wall',price:null,img:PX(1045541),desc:'Tell us your palette — we style to match.'},
+ {cat:'balloon',name:'Balloon Garland Arch',price:200,img:PX(2788492),desc:'A statement arch in your event colours.'},
+ {cat:'balloon',name:'Organic Balloon Install',price:300,img:PX(265940),desc:'Flowing organic balloon styling, custom sized.'},
+ {cat:'balloon',name:'Helium Bouquet',price:100,img:PX(2306277),desc:'A cheerful helium bouquet, ready to float.'},
+ {cat:'kids',name:'Kids Table & Chairs',price:75,img:PX(2062883),desc:'Kid-sized seating for the little guests.'},
+ {cat:'kids',name:'Character Cutouts',price:60,img:PX(11474201),desc:'Life-size character cutouts for photos.'},
+ {cat:'kids',name:'Party Banners',price:40,img:PX(2788492),desc:'Custom banners to finish the theme.'},
+ {cat:'wedding',name:'Table Linens',price:25,img:PX(265940),desc:'Crisp linens that pull the room together.'},
+ {cat:'wedding',name:'Chiavari Chairs',price:8,img:PX(1045541),desc:'Elegant chiavari chairs, priced each.'},
+ {cat:'wedding',name:'Wedding Arch',price:400,img:PX(1045541),desc:'A ceremony arch ready for your florals.'},
+ {cat:'misc',name:'Cold Sparklers',price:150,img:'cold-sparkler.jpeg',desc:'Indoor-safe sparkle for entrances and first dances.'},
+ {cat:'misc',name:'Dry Ice Fog',price:400,img:'dry-ice-clouds-1.jpg',desc:'Dancing-on-a-cloud low fog effect.'},
+ {cat:'misc',name:'360 Photo Booth',price:500,img:'360-booth.jpg',desc:'Slow-motion 360 videos your guests will share.'},
+ {cat:'misc',name:'Round Tables',price:15,img:PX(265940),desc:'Round guest tables, priced each.'},
+ {cat:'misc',name:'Gold Chiavari Chairs',price:8,img:PX(1045541),desc:'Gold chiavari chairs, priced each.'}
+];
+var cart={};
+function money(n){return '$'+n.toLocaleString();}
+function renderCollections(){
+ document.getElementById('collectionGrid').innerHTML=COLLECTIONS.map(function(c){
+  return '<div class="card"><img src="'+c.img+'" alt="'+c.name+'"><div class="body"><h3>'+c.name+'</h3><p>'+c.desc+'</p><a class="btn" href="#'+c.id+'">View Collection</a></div></div>';
+ }).join('');
+}
+function renderCats(){
+ document.querySelectorAll('.cat').forEach(function(el){
+  var cat=el.getAttribute('data-cat');
+  el.innerHTML=ITEMS.filter(function(i){return i.cat===cat;}).map(function(i){
+   var price=i.price===null?'Ask for pricing':money(i.price);
+   var action=i.price===null?'<a class="btn" href="#inquiry">Ask for Pricing</a>'
+     :'<button class="btn" data-add="'+i.name+'">Add to Cart</button>';
+   return '<div class="card"><img src="'+i.img+'" alt="'+i.name+'"><div class="body"><h3>'+i.name+'</h3><p>'+i.desc+'</p><p class="price">'+price+'</p>'+action+'</div></div>';
+  }).join('');
+ });
+ document.querySelectorAll('[data-add]').forEach(function(b){
+  b.addEventListener('click',function(){addToCart(b.getAttribute('data-add'));});
+ });
+}
+function addToCart(name){cart[name]=(cart[name]||0)+1;renderCart();openCart();}
+function cartLines(){return Object.keys(cart).map(function(name){
+ var item=ITEMS.filter(function(i){return i.name===name;})[0];
+ return {name:name,qty:cart[name],price:item.price,total:item.price*cart[name]};});}
+function renderCart(){
+ var lines=cartLines(),count=0,total=0;
+ lines.forEach(function(l){count+=l.qty;total+=l.total;});
+ document.getElementById('cartCount').textContent=count;
+ document.getElementById('cartTotal').textContent=money(total);
+ document.getElementById('cartItems').innerHTML=lines.length?lines.map(function(l){
+  return '<div class="citem"><div><b>'+l.name+'</b><br>'+money(l.price)+' each<div class="qty"><button data-dec="'+l.name+'">−</button><span>'+l.qty+'</span><button data-inc="'+l.name+'">+</button></div></div><b>'+money(l.total)+'</b></div>';
+ }).join(''):'<p>Your cart is empty. Browse the <a href="#rentals" style="color:var(--gold)">collections</a> to add pieces.</p>';
+ document.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){cart[b.getAttribute('data-inc')]++;renderCart();});});
+ document.querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-dec');cart[n]--;if(cart[n]<=0)delete cart[n];renderCart();});});
+ renderCheckout(lines,total);
+}
+function renderCheckout(lines,total){
+ var el=document.getElementById('checkoutSummary');if(!el)return;
+ el.innerHTML=lines.length?'<div class="card" style="margin-bottom:1rem"><div class="body"><h3>Your booking request</h3>'+
+  lines.map(function(l){return '<p style="display:flex;justify-content:space-between"><span>'+l.name+' × '+l.qty+'</span><b>'+money(l.total)+'</b></p>';}).join('')+
+  '<p style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:.6rem"><span>Subtotal</span><b>'+money(total)+'</b></p></div></div>'
+  :'<p class="center" style="margin-bottom:1rem">Your cart is empty — <a href="#rentals" style="color:var(--gold)">browse rentals</a> first.</p>';
+}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('open');}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');}
+document.getElementById('cartOpen').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCart);
+document.getElementById('scrim').addEventListener('click',closeCart);
+document.getElementById('toCheckout').addEventListener('click',closeCart);
+document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open');});
+var PAGES=['home','about','rentals','gallery','contact','donate','inquiry','checkout','bounce','flower','balloon','kids','wedding','misc'];
+function route(){
+ var h=(location.hash||'#home').slice(1);
+ if(PAGES.indexOf(h)===-1)h='home';
+ PAGES.forEach(function(p){document.getElementById('page-'+p).classList.toggle('active',p===h);});
+ document.querySelectorAll('.menu a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h);});
+ document.getElementById('menu').classList.remove('open');
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+function mailto(subject,body){location.href='mailto:tadriels24@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}
+document.getElementById('inquiryForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var v=function(id){return document.getElementById(id).value;};
+ mailto('Event Inquiry — Tadriels Events',
+  'Name: '+v('iqName')+'\nEmail: '+v('iqEmail')+'\nPhone: '+v('iqPhone')+'\nEvent date: '+v('iqDate')+'\nEvent type: '+v('iqType')+'\n\n'+v('iqMsg'));
+});
+document.getElementById('checkoutForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var v=function(id){return document.getElementById(id).value;};
+ var lines=cartLines(),total=0;
+ var items=lines.map(function(l){total+=l.total;return '- '+l.name+' x '+l.qty+' = '+money(l.total);}).join('\n');
+ mailto('Booking Request — Tadriels Events',
+  'Name: '+v('coName')+'\nEmail: '+v('coEmail')+'\nPhone: '+v('coPhone')+'\nEvent date: '+v('coDate')+'\nDelivery address/venue: '+v('coAddr')+'\n\nRentals:\n'+(items||'(none)')+'\nSubtotal: '+money(total)+'\n\nNotes: '+v('coMsg'));
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+renderCollections();renderCats();renderCart();route();
+</script>
+</body></html>
